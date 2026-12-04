@@ -1,0 +1,299 @@
+/*  Widget Abrir arquivo */
+
+QPushButton#btn_abrir_arquivo{
+    background-color: #FFB703;
+    color: #023047;
+    font-size: 18px;
+    border-radius: 5px;
+    border: 2px solid  #023047;
+}
+
+QWidget#widget_abrir_arquivo{
+    background-color: #219EBC;
+    font-family: Calibri;
+}
+
+
+/* Frame Menu */
+
+QFrame#frame_menu{
+    background-color: #FFB703;
+    padding: 5px;
+    border-right: 4px solid  #023047;
+}
+
+QPushButton#btn_procurar{
+    background-color: #8ECAE6;
+    color: #023047;
+    font-size: 18px;
+    border-radius: 5px;
+    border: 2px solid  #023047;
+}
+
+QPushButton#btn_criar_csv{
+    background-color: #8ECAE6;
+    color: #023047;
+    font-size: 18px;
+    border-radius: 5px;
+    border: 2px solid  #023047;
+}
+
+QPushButton#btn_geral{
+    background-color: #8ECAE6;
+    color: #023047;
+    font-size: 18px;
+    border-radius: 5px;
+    border: 2px solid  #023047;
+}
+
+QPushButton#btn_recarregar{
+    background-color: #8ECAE6;
+    color: #023047;
+    font-size: 18px;
+    border-radius: 5px;
+    border: 2px solid  #023047;
+}
+
+/* Widget Geral */
+
+QWidget#widget_geral{
+    background-color: #219EBC;
+    font-family: Calibri;
+}
+
+QLabel#label_quantos_cnpjs{
+    font-size: 18px;
+    color: #023047;
+
+}
+
+QLabel#label_natureza_sociedade_empresarial_limitada{
+    font-size: 18px;
+    color: #023047;
+    
+}
+
+QLabel#label_natureza_sociedade_empresario_individual{
+    font-size: 18px;
+    color: #023047;
+    
+}
+
+QLabel#label_natureza_sociedade_associacao_privada{
+    font-size: 18px;
+    color: #023047;
+    
+}
+
+QLabel#label_natureza_sociedade_simples_limitada{
+    font-size: 18px;
+    color: #023047;
+    
+}
+
+QLabel#label_natureza_sociedade_economia_mista{
+    font-size: 18px;
+    color: #023047;
+    
+}
+
+QLabel#label_porte_nao_definido{
+    font-size: 18px;
+    color: #023047;
+    
+}
+
+QLabel#label_porte_microempresa{
+    font-size: 18px;
+    color: #023047;
+    
+}
+
+QLabel#label_porte_pequeno_porte{
+    font-size: 18px;
+    color: #023047;
+    
+}
+
+QLabel#label_porte_demais{
+    font-size: 18px;
+    color: #023047;
+    
+}
+
+QLabel#label_total_capital_social{
+    font-size: 18px;
+    color: #023047;
+    
+}
+
+/* widget buscar */
+
+QWidget#widget_buscar{
+    background-color: #219EBC;
+    font-family: Calibri;
+}
+
+QLabel#label_buscar{
+    font-size: 20px;
+    color: #023047;
+}
+
+QLabel#label_buscar_cnpj{
+    font-size: 18px;
+    color: #023047;
+    margin-left: 35px;
+}
+
+QLineEdit#input_buscar_cnpj{
+    background-color: #FFB703;
+    font-size: 15px;
+    color: #023047;
+    border: 2px solid #023047;
+    margin-left: 20px;
+    border-radius: 5px;
+}
+
+QPushButton#btn_buscar_cnpj{
+    background-color: #8ECAE6;
+    font-size: 17px;
+    color: #023047;
+    border: 2px solid #023047;
+    margin-left: 20px;
+    border-radius: 5px;
+}
+
+QLabel#label_buscar_razao{
+    font-size: 18px;
+    color: #023047;
+    margin-left: 15px;
+}
+
+QLineEdit#input_buscar_razao{
+    background-color: #FFB703;
+    font-size: 15px;
+    color: #023047;
+    border: 2px solid #023047;
+    margin-right: 20px;
+    border-radius: 5px;
+}
+
+QPushButton#btn_buscar_razao{
+    background-color: #8ECAE6;
+    font-size: 17px;
+    color: #023047;
+    border: 2px solid #023047;
+    margin-right: 20px;
+    border-radius: 5px;
+}
+
+/* widget resultados */
+
+QWidget#widget_resultado{
+    background-color: #219EBC;
+    font-family: Calibri;
+}
+
+QLabel#label_titulo_resultado{
+    font-size: 20px;
+    color: #023047;
+    
+}
+
+QLabel#label_resultado{
+    font-size: 18px;
+    color: #023047;
+}
+
+QLabel#label_titulo_resultado_razao{
+    font-size: 20px;
+    color: #023047;
+    
+}
+
+QTableWidget#tabela_resultado{
+    background-color: #FB8500;
+    alternate-background-color: #FFB703;
+    color: #023047;
+    gridline-color: #023047;
+    border: 1px solid #023047;
+    border-radius: 6px;
+    selection-background-color: #219EBC;
+    selection-color: white;
+    outline: 0;
+    font-size: 13px;
+}
+
+/*  widget criação */
+
+QWidget#widget_criacao{
+    background-color: #219EBC;
+    font-family: Calibri;
+}
+
+QLabel#label_titulo_criacao{
+    font-size: 20px;
+    color: #023047;
+}
+
+QLabel#label_tipos_colunas{
+    font-size: 20px;
+    color: #023047;
+}
+
+QCheckBox#check_box_tipo_coluna{
+    font-size: 16px;
+    color: #023047;
+
+}
+
+QGroupBox#grupo_tipos_colunas{
+    font-size: 18px;
+    color: #023047;
+}
+
+QPushButton#btn_enviar_tipos{
+    background-color: #8ECAE6;
+    font-size: 17px;
+    color: #023047;
+    border: 2px solid #023047;
+    margin-right: 20px;
+    border-radius: 5px;
+}
+
+QInputDialog{
+    background-color: #219EBC;
+}
+
+QInputDialog QLabel{
+    color: #023047;
+    font-size: 15px;
+}
+
+QInputDialog QLineEdit{
+    background-color: #FFB703;
+    color: #023047;
+    border: 1px solid #023047;
+    border-radius: 4px;
+    min-width: 350px;
+}
+
+QInputDialog QLineEdit:focus {
+    border: 1px solid #8ECAE6;
+}
+
+QInputDialog QPushButton {
+    background-color: #8ECAE6;
+    color: #023047;
+    border: none;
+    border-radius: 4px;
+    min-width: 80px;
+}
+
+QInputDialog QPushButton:hover {
+    background-color: #FFB703;
+}
+
+QInputDialog QPushButton:pressed {
+    background-color: #FB8500;
+}
