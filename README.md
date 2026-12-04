@@ -8,7 +8,7 @@ Primeiro baixe o arquivo .zip e extraia
 
 
 Segundo com Python 3.10+:** baixe o código e execute `baixar.bat` (Windows)
-ou `./baixar.sh` (Linux/macOS).
+ou `./baixar.sh` (Linux).
 
 Terceiro execute o APPCNPJ
 
