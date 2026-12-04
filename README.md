@@ -20,4 +20,4 @@ Terceiro execute o APPCNPJ
     
 ## Dowload
 
-Baixe a versão mais recente na página de [Release]()
+Baixe a versão mais recente na página de [Release](https://github.com/fe1901/App-CNPJ/releases/tag/realese)
