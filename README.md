@@ -6,9 +6,12 @@ Aplicativo feito para ler os .csv dos CNPJs disponiveis no site da receita feder
 
 Primeiro baixe o arquivo .zip e extraia
 
-
 Segundo com Python 3.10+:** baixe o código e execute `baixar.bat` (Windows)
-ou `./baixar.sh` (Linux).
+ou `./baixar.sh` (Linux), no linux execute como um programa e de as permissões com `sudo chmod 777 baixar.sh`.
+
+se usa distribuições com base debian use esse comando para baixar o venv do Python : 
+
+sudo apt update && sudo apt install python3-venv
 
 Terceiro execute o APPCNPJ
 

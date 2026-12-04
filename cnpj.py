@@ -217,7 +217,7 @@ class tela_inicial(QtWidgets.QMainWindow):
             self,
             "Abrir arquivo CSV",
             "",
-            "Arquivos CSV (*.*CSV)"
+            "Arquivos CSV (*.CSV *.csv *.EMPRECSV *.emprecsv);;Todos os arquivos (*)"
         )
         
         if not caminho_arquivo:
@@ -267,13 +267,10 @@ class tela_inicial(QtWidgets.QMainWindow):
             header=0 if tem_cabecalho else None,
             names=None if tem_cabecalho else colunas,)
         
-        df = df[colunas]                     
+        df = df[colunas]
 
         if df.empty:
             raise ValueError("O arquivo não tem nenhuma linha de dados.")
-        
-        if not df["cnpj"].is_unique:
-            raise ValueError("Há CNPJs repetidos no arquivo.")
         
         return df
         
