@@ -2,6 +2,10 @@
 
 Aplicativo feito para ler os .csv dos CNPJs disponiveis no site da receita federal [Site](https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9), com a finalidade de exibir as informações do arquivo e facilitar a visualização e manipulação dos dados.
 
+## Observação
+
+Como o aplicativo analisa os dados do arquivo, no inicio ele pode demorar um tempo para carregar arquivos grandes como os .EMPRECSV do site da receita federal.
+
 ## Como Rodar
 
 Primeiro baixe o arquivo .zip e extraia
