@@ -8,14 +8,9 @@ Como o aplicativo analisa os dados do arquivo, no inicio ele pode demorar um tem
 
 ## Como Rodar
 
-Primeiro baixe o arquivo .zip e extraia
+Primeiro, Baixe o arquivo .zip e extraia
 
-Segundo com Python 3.10+:** baixe o código e execute `baixar.bat` (Windows)
-ou `./baixar.sh` (Linux), no linux execute como um programa e de as permissões com `sudo chmod 777 baixar.sh`.
-
-se usa distribuições com base debian use esse comando para baixar o venv do Python : 
-
-sudo apt update && sudo apt install python3-venv
+Segundo, Tenha Python 3.10+
 
 Terceiro execute o APPCNPJ
 
@@ -24,6 +19,10 @@ Terceiro execute o APPCNPJ
     - Visualizar algumas estatisticas do arquivo
     - Buscar por CNPJ ou Pela razão Social(Nome da Empresa)
     - Criar .csv com um nivel de personalização
+
+## Para modificação
+
+Quando clonar os arquivos para edição ou para ver eles de forma mais profunda, use dos scripts para baixar os requerimentos dos projeto e criar o ambiente virtual. No linux execute como um programa e de as permissões com `sudo chmod 777 baixar.sh`.
     
 ## Dowload
 
