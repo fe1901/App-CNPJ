@@ -1,15 +1,15 @@
 /*  Widget Abrir arquivo */
 
 QPushButton#btn_abrir_arquivo{
-    background-color: #FFB703;
-    color: #023047;
+    background-color: #38A5A8;
+    color: #171A1F;
     font-size: 18px;
     border-radius: 5px;
-    border: 2px solid  #023047;
+    border: 2px solid  #171A1F;
 }
 
 QWidget#widget_abrir_arquivo{
-    background-color: #219EBC;
+    background-color: #D0CED1;
     font-family: Calibri;
 }
 
@@ -17,139 +17,146 @@ QWidget#widget_abrir_arquivo{
 /* Frame Menu */
 
 QFrame#frame_menu{
-    background-color: #FFB703;
+    background-color: #38A5A8;
     padding: 5px;
-    border-right: 4px solid  #023047;
+    border-right: 4px solid  #171A1F;
 }
 
 QPushButton#btn_procurar{
     background-color: #8ECAE6;
-    color: #023047;
+    color: #171A1F;
     font-size: 18px;
     border-radius: 5px;
-    border: 2px solid  #023047;
+    border: 2px solid  #171A1F;
 }
 
 QPushButton#btn_criar_csv{
     background-color: #8ECAE6;
-    color: #023047;
+    color: #171A1F;
     font-size: 18px;
     border-radius: 5px;
-    border: 2px solid  #023047;
+    border: 2px solid  #171A1F;
 }
 
 QPushButton#btn_geral{
     background-color: #8ECAE6;
-    color: #023047;
+    color: #171A1F;
     font-size: 18px;
     border-radius: 5px;
-    border: 2px solid  #023047;
+    border: 2px solid  #171A1F;
 }
 
 QPushButton#btn_recarregar{
     background-color: #8ECAE6;
-    color: #023047;
+    color: #171A1F;
     font-size: 18px;
     border-radius: 5px;
-    border: 2px solid  #023047;
+    border: 2px solid  #171A1F;
 }
 
 /* Widget Geral */
 
 QWidget#widget_geral{
-    background-color: #219EBC;
+    background-color: #D0CED1;
     font-family: Calibri;
 }
 
-QLabel#label_quantos_cnpjs{
-    font-size: 18px;
-    color: #023047;
+QLabel#label_titulo_geral{
+    font-size: 20px;
+    color: #171A1F;
+    margin-bottom: 20px;
+}
 
+QLabel#label_quantos_cnpjs{
+    font-size: 17px;
+    color: #171A1F;
+    margin-left: 20px;
 }
 
 QLabel#label_natureza_sociedade_empresarial_limitada{
-    font-size: 18px;
-    color: #023047;
-    
+    font-size: 17px;
+    color: #171A1F;
+    margin-left: 20px;
 }
 
 QLabel#label_natureza_sociedade_empresario_individual{
-    font-size: 18px;
-    color: #023047;
+    font-size: 17px;
+    color: #171A1F;
+    margin-left: 20px;
     
 }
 
 QLabel#label_natureza_sociedade_associacao_privada{
-    font-size: 18px;
-    color: #023047;
-    
+    font-size: 17px;
+    color: #171A1F;
+    margin-left: 20px;
 }
 
 QLabel#label_natureza_sociedade_simples_limitada{
-    font-size: 18px;
-    color: #023047;
-    
+    font-size: 17px;
+    color: #171A1F;
+    margin-left: 20px;
 }
 
 QLabel#label_natureza_sociedade_economia_mista{
-    font-size: 18px;
-    color: #023047;
-    
+    font-size: 17px;
+    color: #171A1F;
+    margin-left: 20px;
 }
 
 QLabel#label_porte_nao_definido{
-    font-size: 18px;
-    color: #023047;
+    font-size: 17px;
+    color: #171A1F;
     
 }
 
 QLabel#label_porte_microempresa{
-    font-size: 18px;
-    color: #023047;
+    font-size: 17px;
+    color: #171A1F
     
 }
 
 QLabel#label_porte_pequeno_porte{
-    font-size: 18px;
-    color: #023047;
+    font-size: 17px;
+    color: #171A1F;
     
 }
 
 QLabel#label_porte_demais{
-    font-size: 18px;
-    color: #023047;
+    font-size: 17px;
+    color: #171A1F;
     
 }
 
 QLabel#label_total_capital_social{
-    font-size: 18px;
-    color: #023047;
+    font-size: 17px;
+    color: #171A1F
     
 }
 
 /* widget buscar */
 
 QWidget#widget_buscar{
-    background-color: #219EBC;
+    background-color: #D0CED1;
     font-family: Calibri;
 }
 
 QLabel#label_buscar{
     font-size: 20px;
-    color: #023047;
+    color: #171A1F;
 }
 
 QLabel#label_buscar_cnpj{
     font-size: 18px;
-    color: #023047;
+    color: #171A1F;
     margin-left: 35px;
 }
 
 QLineEdit#input_buscar_cnpj{
-    background-color: #FFB703;
+    background-color: #38A5A8;
     font-size: 15px;
-    color: #023047;
-    border: 2px solid #023047;
+    color: #171A1F;
+    border: 2px solid #171A1F;
     margin-left: 20px;
     border-radius: 5px;
 }
@@ -157,23 +164,23 @@ QLineEdit#input_buscar_cnpj{
 QPushButton#btn_buscar_cnpj{
     background-color: #8ECAE6;
     font-size: 17px;
-    color: #023047;
-    border: 2px solid #023047;
+    color: #171A1F;
+    border: 2px solid #171A1F;
     margin-left: 20px;
     border-radius: 5px;
 }
 
 QLabel#label_buscar_razao{
     font-size: 18px;
-    color: #023047;
+    color: #171A1F;
     margin-left: 15px;
 }
 
 QLineEdit#input_buscar_razao{
-    background-color: #FFB703;
+    background-color: #38A5A8;
     font-size: 15px;
-    color: #023047;
-    border: 2px solid #023047;
+    color: #171A1F;
+    border: 2px solid #171A1F;
     margin-right: 20px;
     border-radius: 5px;
 }
@@ -181,8 +188,8 @@ QLineEdit#input_buscar_razao{
 QPushButton#btn_buscar_razao{
     background-color: #8ECAE6;
     font-size: 17px;
-    color: #023047;
-    border: 2px solid #023047;
+    color: #171A1F;
+    border: 2px solid #171A1F;
     margin-right: 20px;
     border-radius: 5px;
 }
@@ -190,90 +197,121 @@ QPushButton#btn_buscar_razao{
 /* widget resultados */
 
 QWidget#widget_resultado{
-    background-color: #219EBC;
+    background-color: #D0CED1;
     font-family: Calibri;
 }
 
 QLabel#label_titulo_resultado{
     font-size: 20px;
-    color: #023047;
+    color: #171A1F;
     
 }
 
 QLabel#label_resultado{
     font-size: 18px;
-    color: #023047;
+    color: #171A1F;
+}
+
+QPushButton#btn_voltar{
+    background-color: #8ECAE6;
+    font-size: 17px;
+    color: #171A1F;
+    border: 2px solid #171A1F;
+    border-radius: 5px;
 }
 
 QLabel#label_titulo_resultado_razao{
     font-size: 20px;
-    color: #023047;
-    
+    color: #171A1F;
+    margin-bottom: 20px;
+    margin-top: 20px;
 }
 
 QTableWidget#tabela_resultado{
-    background-color: #FB8500;
-    alternate-background-color: #FFB703;
-    color: #023047;
-    gridline-color: #023047;
-    border: 1px solid #023047;
-    border-radius: 6px;
-    selection-background-color: #219EBC;
-    selection-color: white;
+    background-color: #1E707B;
+    alternate-background-color: #38A5A8;
+    color: #171A1F;
+    gridline-color: #171A1F;
+    border: 1px solid #171A1F;
+    selection-background-color: #D0CED1; 
+    selection-color: #171A1F;
     outline: 0;
     font-size: 13px;
+    margin: 10px;
+}
+
+QHeaderView::section {
+    background-color: #171A1F;
+    color: white;
+    padding: 8px 10px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+QTableCornerButton::section {
+    background-color: #171A1F;
+}
+
+QPushButton#btn_voltar_razao{
+    background-color: #8ECAE6;
+    font-size: 17px;
+    color: #171A1F;
+    border: 2px solid #171A1F;
+    border-radius: 5px;
+    margin-top: 20px;
+    margin-bottom: 20px;
 }
 
 /*  widget criação */
 
 QWidget#widget_criacao{
-    background-color: #219EBC;
+    background-color: #D0CED1;
     font-family: Calibri;
 }
 
 QLabel#label_titulo_criacao{
     font-size: 20px;
-    color: #023047;
+    color: #171A1F;
 }
 
 QLabel#label_tipos_colunas{
     font-size: 20px;
-    color: #023047;
+    color: #171A1F;
 }
 
 QCheckBox#check_box_tipo_coluna{
     font-size: 16px;
-    color: #023047;
+    color: #171A1F;
 
 }
 
 QGroupBox#grupo_tipos_colunas{
     font-size: 18px;
-    color: #023047;
+    color: #171A1F;
 }
 
 QPushButton#btn_enviar_tipos{
     background-color: #8ECAE6;
     font-size: 17px;
-    color: #023047;
-    border: 2px solid #023047;
+    color: #171A1F;
+    border: 2px solid #171A1F;
     margin-right: 20px;
     border-radius: 5px;
 }
 
 QInputDialog{
-    background-color: #219EBC;
+    background-color: #D0CED1;
 }
 
 QInputDialog QLabel{
-    color: #023047;
+    color: #171A1F;
     font-size: 15px;
 }
 
 QInputDialog QLineEdit{
-    background-color: #FFB703;
-    color: #023047;
-    border: 1px solid #023047;
+    background-color: #38A5A8;
+    color: #171A1F;
+    border: 1px solid #171A1F;
     border-radius: 4px;
     min-width: 350px;
 }
@@ -284,16 +322,16 @@ QInputDialog QLineEdit:focus {
 
 QInputDialog QPushButton {
     background-color: #8ECAE6;
-    color: #023047;
+    color: #171A1F;
     border: none;
     border-radius: 4px;
     min-width: 80px;
 }
 
 QInputDialog QPushButton:hover {
-    background-color: #FFB703;
+    background-color: #38A5A8;
 }
 
 QInputDialog QPushButton:pressed {
-    background-color: #FB8500;
+    background-color: #1E707B;
 }

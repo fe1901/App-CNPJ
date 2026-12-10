@@ -74,7 +74,7 @@ class tela_inicial(QtWidgets.QMainWindow):
         
         self.widget_geral = QtWidgets.QWidget()
         self.widget_geral.setObjectName("widget_geral")
-        self.widget_geral.setMinimumWidth(850)
+        self.widget_geral.setMinimumWidth(920)
         self.widget_geral.setMinimumHeight(550)
         self.layout_widget_geral = QtWidgets.QGridLayout(self.widget_geral)
         self.layout_widget_geral.setContentsMargins(0, 0, 0, 0)
@@ -351,6 +351,12 @@ class tela_inicial(QtWidgets.QMainWindow):
         # Demais
         count_port_05 = len(self.df[self.df["porte"] == "05"])
 
+        # -------- Label titulo geral --------
+        
+        self.label_titulo_geral = QtWidgets.QLabel("Visão dos dados do arquivo")
+        self.label_titulo_geral.setObjectName("label_titulo_geral")
+        self.label_titulo_geral.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+        self.layout_widget_geral.addWidget(self.label_titulo_geral, 0, 0 ,1 , 2)
                 
         # -------- Label quantos cnpjs --------
         
@@ -360,7 +366,7 @@ class tela_inicial(QtWidgets.QMainWindow):
         
         # -------- Label Natureza Sociedade Empresariais Limitadas --------
                 
-        self.label_natureza_sociedade_empresarial_limitada = QtWidgets.QLabel(f"No arquivo contem : {count_natureza_juridica_2062} Sociedades Empresáriais \n Limitadas")
+        self.label_natureza_sociedade_empresarial_limitada = QtWidgets.QLabel(f"No arquivo contem : {count_natureza_juridica_2062} Sociedades Empresáriais \nLimitadas")
         self.label_natureza_sociedade_empresarial_limitada.setObjectName("label_natureza_sociedade_empresarial_limitada")
         self.layout_widget_geral.addWidget(self.label_natureza_sociedade_empresarial_limitada, 2,0)
         
@@ -390,7 +396,7 @@ class tela_inicial(QtWidgets.QMainWindow):
         
         # -------- Label Capital social --------
                         
-        self.label_total_capital_social = QtWidgets.QLabel(f"No arquivo contem : {total_capital_social} de Total do Capital Social")
+        self.label_total_capital_social = QtWidgets.QLabel(f"No arquivo contem : {total_capital_social} de Total do Capital \nSocial")
         self.label_total_capital_social.setObjectName("label_total_capital_social")
         self.layout_widget_geral.addWidget(self.label_total_capital_social, 5,1)
         
@@ -417,6 +423,13 @@ class tela_inicial(QtWidgets.QMainWindow):
         self.label_porte_demais = QtWidgets.QLabel(f"No arquivo contem : {count_port_05} de demais empresas")
         self.label_porte_demais.setObjectName("label_porte_demais")
         self.layout_widget_geral.addWidget(self.label_porte_demais, 4, 1)
+        
+        # ------- Frame invisivel --------
+        
+        self.frame_invisivel = QtWidgets.QFrame()
+        self.frame_invisivel.setFixedHeight(150)
+        self.frame_invisivel.setMinimumWidth(50)
+        self.layout_widget_geral.addWidget(self.frame_invisivel, 7, 0)
                 
     # -------- Mostrar pagina buscar --------
     
@@ -621,6 +634,15 @@ class tela_inicial(QtWidgets.QMainWindow):
         self.label_resultado.setObjectName("label_resultado")
         self.layout_widget_resultado.addWidget(self.label_resultado, alignment=QtCore.Qt.AlignmentFlag.AlignCenter | QtCore.Qt.AlignmentFlag.AlignTop)
         
+    # -------- Botão voltar --------
+    
+        self.btn_voltar = QtWidgets.QPushButton("Voltar")
+        self.btn_voltar.setObjectName("btn_voltar")
+        self.btn_voltar.setMinimumHeight(40)
+        self.btn_voltar.setMinimumWidth(150)
+        self.btn_voltar.clicked.connect(self.ir_mostrar_procurar)
+        self.layout_widget_resultado.addWidget(self.btn_voltar, alignment=QtCore.Qt.AlignmentFlag.AlignCenter | QtCore.Qt.AlignmentFlag.AlignBottom)
+    
     # -------- Frame invisivel --------
          
         self.frame_invisivel = QtWidgets.QFrame()
@@ -636,22 +658,55 @@ class tela_inicial(QtWidgets.QMainWindow):
         
     # -------- Label titulo resultado razao --------
     
-        self.label_titulo_resultado_razao = QtWidgets.QLabel(f"{len(resultado)} resultados")
+        self.label_titulo_resultado_razao = QtWidgets.QLabel(f"{len(resultado)} resultados encontrados no arquivo (mostrando no máximo 500 resultados)")
         self.label_titulo_resultado_razao.setObjectName("label_titulo_resultado_razao")
         self.layout_widget_resultado.addWidget(self.label_titulo_resultado_razao, alignment=QtCore.Qt.AlignmentFlag.AlignCenter)
         
     # -------- Tabela de resultados --------
     
-        cabecalho = ["CNPJ", "Razão Social", "Natureza", "Capital Social", "Porte"]
+        cabecalho = ["CNPJ", "Razão Social", "Natureza", "Porte"]
 
         self.tabela_resultado = QtWidgets.QTableWidget(len(resultado), len(cabecalho))
         self.tabela_resultado.setObjectName("tabela_resultado")
         self.tabela_resultado.setHorizontalHeaderLabels(cabecalho)
+        self.tabela_resultado.setWordWrap(False)
+        self.tabela_resultado.setTextElideMode(QtCore.Qt.TextElideMode.ElideNone)
         self.tabela_resultado.setEditTriggers(QtWidgets.QAbstractItemView.EditTrigger.NoEditTriggers)
         self.tabela_resultado.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectionBehavior.SelectRows)
+        self.tabela_resultado.verticalHeader().setSectionResizeMode(QtWidgets.QHeaderView.ResizeMode.ResizeToContents)
+        
+        self.header = self.tabela_resultado.horizontalHeader()
+        self.header.setSectionResizeMode(QtWidgets.QHeaderView.ResizeMode.ResizeToContents)
+        self.header.setSectionResizeMode(1, QtWidgets.QHeaderView.ResizeMode.Stretch)
         
         for i,(cnpj, linha) in enumerate(resultado.iterrows()):
-            valores = [cnpj, linha["razao_social"], linha["natureza_juridica"], linha["capital_social"], linha["porte"]]
+            if linha["porte"] == "00":
+                porte_convertido = "Não informado"
+            elif linha["porte"] == "01":
+                porte_convertido = "Microempresa"
+            elif linha["porte"] == "03":    
+                porte_convertido = "Empresa de Pequeno Porte"
+            elif linha["porte"] == "05":
+                porte_convertido = "Demais"
+            else:
+                porte_convertido = linha["porte"]
+            
+            if linha["natureza_juridica"] == "2062":
+                natureza_convertida = "Sociedade Empresária Limitada"
+            elif linha["natureza_juridica"] == "2135":  
+                natureza_convertida = "Empresário Individual"
+            elif linha["natureza_juridica"] == "3999":
+                natureza_convertida = "Associação Privada"
+            elif linha["natureza_juridica"] == "2240":
+                natureza_convertida = "Sociedade Simples Limitada"
+            elif linha["natureza_juridica"] == "2038":
+                natureza_convertida = "Sociedade de Ecomomia Mista"
+            elif linha["natureza_juridica"] == "2143":
+                natureza_convertida = "Cooperativa"
+            else:
+                natureza_convertida = linha["natureza_juridica"]
+            
+            valores = [cnpj, linha["razao_social"], natureza_convertida, porte_convertido]
 
             for j, valor in enumerate(valores):
                 self.tabela_resultado.setItem(i, j, QtWidgets.QTableWidgetItem(str(valor)))
@@ -661,6 +716,16 @@ class tela_inicial(QtWidgets.QMainWindow):
         )
         
         self.layout_widget_resultado.addWidget(self.tabela_resultado)
+        
+    # -------- Botão voltar --------
+            
+        self.btn_voltar = QtWidgets.QPushButton("Voltar")
+        self.btn_voltar.setObjectName("btn_voltar_razao")
+        self.btn_voltar.setMinimumHeight(40)
+        self.btn_voltar.setMinimumWidth(150)
+        self.btn_voltar.clicked.connect(self.ir_mostrar_procurar)
+        self.layout_widget_resultado.addWidget(self.btn_voltar, alignment=QtCore.Qt.AlignmentFlag.AlignCenter | QtCore.Qt.AlignmentFlag.AlignBottom)
+            
     
     # -------- Mostrar pagina de criação --------
     
@@ -739,77 +804,89 @@ class tela_inicial(QtWidgets.QMainWindow):
         
         dict_de_valores = {}
         
+        opcoes_codigo_natureza_juridica = {
+            "Sociedade Empresária Limitada": "2062",
+            "Empresário Individual": "2135",
+            "Associação Privada": "3999",
+            "Sociedade Simples Limitada": "2240",
+            "Sociedade de Ecomomia Mista": "2038",
+            "Associação Privada": "3999"
+        }
+        
+        opcoes_codigo_qualificacao_responsavel = {
+            "Presidente": "16",
+            "Sócio-Administrativo": "49",
+            "Empresário": "50",
+            "Administrador": "05",
+            "Diretor": "10"
+        }
+        
+        opcoes_codigo_porte = {
+            "Não informado": "00",
+            "Microempresa": "01",
+            "Empresa de Pequeno Porte": "03",
+            "Demais": "05"
+        }
+        
         if not escolhidas:
-            QtWidgets.QMessageBox.warning(self, "Erro", "Selecione pelo menos uma coluna.")
+            QtWidgets.QMessageBox.warning(self, "Erro", "Selecione pelo menos um tipo.")
             return
 
         if len(escolhidas) > max_coluna:
-            QtWidgets.QMessageBox.warning(self, "Erro", f"Selecione no máximo {max_coluna} colunas.")
+            QtWidgets.QMessageBox.warning(self, "Erro", f"Selecione no máximo {max_coluna} tipos.")
             return  
         
         for escolha in escolhidas:
             if escolha == "natureza_juridica":
-                codigo , verificacao = QtWidgets.QInputDialog.getText(self,
-                "Código da natureza juridica",
-                "Código :"
+                
+                codigo , verificacao = QtWidgets.QInputDialog.getItem(self,
+                "Natureza juridica",
+                "Selecione:",
+                list(opcoes_codigo_natureza_juridica.keys()),
+                0,
+                False
                 )
                 
                 if not verificacao:
                     return
                 
-                codigo = codigo.strip()
+                codigo = opcoes_codigo_natureza_juridica[codigo]
+                
+                dict_de_valores["natureza_juridica"] = codigo
+                
+            if escolha == "qualificacao_responsavel":
+                
+                codigo , verificacao = QtWidgets.QInputDialog.getItem(self,
+                "Qualificação do responsavel",
+                "Selecione:",
+                list(opcoes_codigo_qualificacao_responsavel.keys()),
+                0,
+                False
+                )
+                                
+                if not verificacao:
+                    return
+                
+                codigo = opcoes_codigo_qualificacao_responsavel[codigo]
 
-                if not codigo.isdigit():
-                    QtWidgets.QMessageBox.warning(self, "Erro", "Código so pode ter digitos")
-                    return
-                
-                if len(codigo) > 4:
-                    QtWidgets.QMessageBox.warning(self, "Erro", "Código so pode ter 4 digitos")
-                    return
-                
-                dict_de_valores["natureza_juridica"] = codigo.zfill(4)
-                
-            if escolha == "qualificacao_responsavel":   
-                codigo , verificacao = QtWidgets.QInputDialog.getText(self,
-                "Código da qualificação do responsavel",
-                "Código :"
-                )
-                                
-                if not verificacao:
-                    return
-                
-                codigo = codigo.strip()
-    
-                if not codigo.isdigit():
-                    QtWidgets.QMessageBox.warning(self, "Erro", "Código so pode ter digitos")
-                    return
-                                
-                if len(codigo) > 2:
-                    QtWidgets.QMessageBox.warning(self, "Erro", "Código so pode ter 2 digitos")
-                    return
-                   
-                dict_de_valores["qualificacao_responsavel"] = codigo.zfill(2)
+                dict_de_valores["qualificacao_responsavel"] = codigo
                 
             if escolha == "porte":
-                codigo , verificacao = QtWidgets.QInputDialog.getText(self,
-                "Código do porte",
-                "Código :"
+                
+                codigo , verificacao = QtWidgets.QInputDialog.getItem(self,
+                "Porte",
+                "Selecione:",
+                list(opcoes_codigo_porte.keys()),
+                0,
+                False
                 )
                                 
                 if not verificacao:
                     return
                 
-                codigo = codigo.strip()
-                
-                if not codigo.isdigit():
-                    QtWidgets.QMessageBox(self, "Erro", "Código so pode ter digitos")
-                    return
-                                
-                if len(codigo) > 2:
-                    QtWidgets.QMessageBox(self, "Erro", "Código so pode ter 2 digitos")
-                    return
-                   
-                dict_de_valores["porte"] = codigo.zfill(2)
+                codigo = opcoes_codigo_porte[codigo]
+
+                dict_de_valores["porte"] = codigo
                 
         mascara = pd.Series(True, index=self.df.index)
 
