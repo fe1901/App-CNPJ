@@ -656,6 +656,107 @@ class tela_inicial(QtWidgets.QMainWindow):
         
         self.limpar_layout(self.layout_widget_resultado)
         
+        porte_convertido = {
+            "00": "Não informado",
+            "01": "Microempresa",
+            "03": "Empresa de Pequeno Porte",
+            "05": "Demais",
+        }           
+
+        natureza_convertida = {
+            # 1. Administração Pública
+            "1015": "Órgão Público do Poder Executivo Federal",
+            "1023": "Órgão Público do Poder Executivo Estadual ou do Distrito Federal",
+            "1031": "Órgão Público do Poder Executivo Municipal",
+            "1040": "Órgão Público do Poder Legislativo Federal",
+            "1058": "Órgão Público do Poder Legislativo Estadual ou do Distrito Federal",
+            "1066": "Órgão Público do Poder Legislativo Municipal",
+            "1074": "Órgão Público do Poder Judiciário Federal",
+            "1082": "Órgão Público do Poder Judiciário Estadual",
+            "1104": "Autarquia Federal",
+            "1112": "Autarquia Estadual ou do Distrito Federal",
+            "1120": "Autarquia Municipal",
+            "1139": "Fundação Pública de Direito Público Federal",
+            "1147": "Fundação Pública de Direito Público Estadual ou do Distrito Federal",
+            "1155": "Fundação Pública de Direito Público Municipal",
+            "1163": "Órgão Público Autônomo Federal",
+            "1171": "Órgão Público Autônomo Estadual ou do Distrito Federal",
+            "1180": "Órgão Público Autônomo Municipal",
+            "1198": "Comissão Polinacional",
+            "1210": "Consórcio Público de Direito Público (Associação Pública)",
+            "1228": "Consórcio Público de Direito Privado",
+            "1236": "Estado ou Distrito Federal",
+            "1244": "Município",
+            "1252": "Fundação Pública de Direito Privado Federal",
+            "1260": "Fundação Pública de Direito Privado Estadual ou do Distrito Federal",
+            "1279": "Fundação Pública de Direito Privado Municipal",
+            "1287": "Fundo Público da Administração Indireta Federal",
+            "1295": "Fundo Público da Administração Indireta Estadual ou do Distrito Federal",
+            "1309": "Fundo Público da Administração Indireta Municipal",
+            "1317": "Fundo Público da Administração Direta Federal",
+            "1325": "Fundo Público da Administração Direta Estadual ou do Distrito Federal",
+            "1333": "Fundo Público da Administração Direta Municipal",
+            "1341": "União",
+
+            # 2. Entidades Empresariais
+            "2011": "Empresa Pública",
+            "2038": "Sociedade de Economia Mista",
+            "2046": "Sociedade Anônima Aberta",
+            "2054": "Sociedade Anônima Fechada",
+            "2062": "Sociedade Empresária Limitada",
+            "2070": "Sociedade Empresária em Nome Coletivo",
+            "2089": "Sociedade Empresária em Comandita Simples",
+            "2097": "Sociedade Empresária em Comandita por Ações",
+            "2127": "Sociedade em Conta de Participação",
+            "2135": "Empresário Individual",
+            "2143": "Cooperativa",
+            "2151": "Consórcio de Sociedades",
+            "2160": "Grupo de Sociedades",
+            "2178": "Estabelecimento, no Brasil, de Sociedade Estrangeira",
+            "2216": "Empresa Domiciliada no Exterior",
+            "2224": "Fundo/Clube de Investimento",
+            "2232": "Sociedade Simples Pura",
+            "2240": "Sociedade Simples Limitada",
+            "2259": "Sociedade Simples em Nome Coletivo",
+            "2267": "Sociedade Simples em Comandita Simples",
+            "2291": "Consórcio Simples",
+            "2321": "Sociedade Unipessoal de Advogados",
+            "2330": "Cooperativas de Consumo",
+            "2348": "Empresa Simples de Inovação - Inova Simples",
+            "2356": "Investidor Não Residente",
+
+            # 3. Entidades sem Fins Lucrativos
+            "3034": "Serviço Notarial e Registral (Cartório)",
+            "3069": "Fundação Privada",
+            "3077": "Serviço Social Autônomo",
+            "3085": "Condomínio Edilício",
+            "3107": "Comissão de Conciliação Prévia",
+            "3115": "Entidade de Mediação e Arbitragem",
+            "3131": "Entidade Sindical",
+            "3204": "Estabelecimento, no Brasil, de Fundação ou Associação Estrangeiras",
+            "3212": "Fundação ou Associação Domiciliada no Exterior",
+            "3220": "Organização Religiosa",
+            "3239": "Comunidade Indígena",
+            "3247": "Fundo Privado",
+            "3255": "Órgão de Direção Nacional de Partido Político",
+            "3263": "Órgão de Direção Regional de Partido Político",
+            "3271": "Órgão de Direção Local de Partido Político",
+            "3280": "Comitê Financeiro de Partido Político",
+            "3298": "Frente Plebiscitária ou Referendária",
+            "3301": "Organização Social (OS)",
+            "3999": "Associação Privada",
+
+            # 4. Pessoas Físicas
+            "4014": "Empresa Individual Imobiliária",
+            "4090": "Candidato a Cargo Político Eletivo",
+            "4120": "Produtor Rural (Pessoa Física)",
+
+            # 5. Organizações Internacionais e Outras Instituições Extraterritoriais
+            "5010": "Organização Internacional",
+            "5029": "Representação Diplomática Estrangeira",
+            "5037": "Outras Instituições Extraterritoriais",
+}
+        
     # -------- Label titulo resultado razao --------
     
         self.label_titulo_resultado_razao = QtWidgets.QLabel(f"{len(resultado)} resultados encontrados no arquivo (mostrando no máximo 500 resultados)")
@@ -674,39 +775,16 @@ class tela_inicial(QtWidgets.QMainWindow):
         self.tabela_resultado.setEditTriggers(QtWidgets.QAbstractItemView.EditTrigger.NoEditTriggers)
         self.tabela_resultado.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectionBehavior.SelectRows)
         self.tabela_resultado.verticalHeader().setSectionResizeMode(QtWidgets.QHeaderView.ResizeMode.ResizeToContents)
+        self.tabela_resultado.verticalHeader().setMaximumSectionSize(100)
         
         self.header = self.tabela_resultado.horizontalHeader()
         self.header.setSectionResizeMode(QtWidgets.QHeaderView.ResizeMode.ResizeToContents)
         self.header.setSectionResizeMode(1, QtWidgets.QHeaderView.ResizeMode.Stretch)
         
+        
         for i,(cnpj, linha) in enumerate(resultado.iterrows()):
-            if linha["porte"] == "00":
-                porte_convertido = "Não informado"
-            elif linha["porte"] == "01":
-                porte_convertido = "Microempresa"
-            elif linha["porte"] == "03":
-                porte_convertido = "Empresa de Pequeno Porte"
-            elif linha["porte"] == "05":
-                porte_convertido = "Demais"
-            else:
-                porte_convertido = linha["porte"]
             
-            if linha["natureza_juridica"] == "2062":
-                natureza_convertida = "Sociedade Empresária Limitada"
-            elif linha["natureza_juridica"] == "2135":
-                natureza_convertida = "Empresário Individual"
-            elif linha["natureza_juridica"] == "3999":
-                natureza_convertida = "Associação Privada"
-            elif linha["natureza_juridica"] == "2240":
-                natureza_convertida = "Sociedade Simples Limitada"
-            elif linha["natureza_juridica"] == "2038":
-                natureza_convertida = "Sociedade de Ecomomia Mista"
-            elif linha["natureza_juridica"] == "2143":
-                natureza_convertida = "Cooperativa"
-            else:
-                natureza_convertida = linha["natureza_juridica"]
-            
-            valores = [cnpj, linha["razao_social"], natureza_convertida, porte_convertido]
+            valores = [cnpj, linha["razao_social"], natureza_convertida[linha["natureza_juridica"]], porte_convertido[linha["porte"]]]
 
             for j, valor in enumerate(valores):
                 self.tabela_resultado.setItem(i, j, QtWidgets.QTableWidgetItem(str(valor)))
