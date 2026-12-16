@@ -669,7 +669,7 @@ class tela_inicial(QtWidgets.QMainWindow):
         self.tabela_resultado = QtWidgets.QTableWidget(len(resultado), len(cabecalho))
         self.tabela_resultado.setObjectName("tabela_resultado")
         self.tabela_resultado.setHorizontalHeaderLabels(cabecalho)
-        self.tabela_resultado.setWordWrap(False)
+        self.tabela_resultado.setWordWrap(True)
         self.tabela_resultado.setTextElideMode(QtCore.Qt.TextElideMode.ElideNone)
         self.tabela_resultado.setEditTriggers(QtWidgets.QAbstractItemView.EditTrigger.NoEditTriggers)
         self.tabela_resultado.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectionBehavior.SelectRows)
@@ -684,7 +684,7 @@ class tela_inicial(QtWidgets.QMainWindow):
                 porte_convertido = "Não informado"
             elif linha["porte"] == "01":
                 porte_convertido = "Microempresa"
-            elif linha["porte"] == "03":    
+            elif linha["porte"] == "03":
                 porte_convertido = "Empresa de Pequeno Porte"
             elif linha["porte"] == "05":
                 porte_convertido = "Demais"
@@ -693,7 +693,7 @@ class tela_inicial(QtWidgets.QMainWindow):
             
             if linha["natureza_juridica"] == "2062":
                 natureza_convertida = "Sociedade Empresária Limitada"
-            elif linha["natureza_juridica"] == "2135":  
+            elif linha["natureza_juridica"] == "2135":
                 natureza_convertida = "Empresário Individual"
             elif linha["natureza_juridica"] == "3999":
                 natureza_convertida = "Associação Privada"
@@ -726,7 +726,6 @@ class tela_inicial(QtWidgets.QMainWindow):
         self.btn_voltar.clicked.connect(self.ir_mostrar_procurar)
         self.layout_widget_resultado.addWidget(self.btn_voltar, alignment=QtCore.Qt.AlignmentFlag.AlignCenter | QtCore.Qt.AlignmentFlag.AlignBottom)
             
-    
     # -------- Mostrar pagina de criação --------
     
     def mostrar_pagina_criacao(self):
@@ -751,7 +750,6 @@ class tela_inicial(QtWidgets.QMainWindow):
     # -------- grupo tipos de colunas --------
     
         self.grupo_tipos_colunas = QtWidgets.QGroupBox("Quais colunas no arquivo")
-        self.grupo_tipos_colunas.setObjectName("grupo_tipos_colunas")
         self.grupo_tipos_colunas.setObjectName("grupo_tipos_colunas")
         self.layout_widget_criacao.addWidget(self.grupo_tipos_colunas, alignment=QtCore.Qt.AlignmentFlag.AlignCenter)
         
